@@ -11,6 +11,7 @@ textarea{width:100%;height:90px;border-radius:10px;padding:10px}
 button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:10px}
 #res,#resCarro{margin-top:15px;padding:15px;border-radius:10px;display:none;font-weight:bold}
 .plano{background:white;color:black;padding:15px;border-radius:15px;margin-top:10px}
+.pixbox{background:#dcfce7;color:black;padding:15px;border-radius:10px;margin-top:10px;display:none;font-weight:bold}
 </style>
 </head>
 <body>
@@ -33,11 +34,13 @@ button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px
 <p>Proteção completa: Banco, Pix, WhatsApp, Instagram, Facebook</p>
 <div class="plano">
 <h3>Mensal - R$ 9,90</h3>
-<button onclick="alert('Pagar R$ 9,90 via Pix')">PAGAR R$ 9,90</button>
+<button onclick="document.getElementById('pix1').style.display='block'">PAGUE VIA PIX R$ 9,90</button>
+<div id="pix1" class="pixbox">Pague via Pix R$ 9,90<br>Abra seu banco, pague e use na hora!</div>
 </div>
 <div class="plano">
 <h3>Anual - R$ 99,00</h3>
-<button onclick="alert('Pagar R$ 99,00 via Pix')">PAGAR R$ 99,00</button>
+<button onclick="document.getElementById('pix2').style.display='block'">PAGUE VIA PIX R$ 99,00</button>
+<div id="pix2" class="pixbox">Pague via Pix R$ 99,00<br>Abra seu banco, pague e use na hora!</div>
 </div>
 </div>
 <script>
