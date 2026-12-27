@@ -37,5 +37,33 @@ itens.forEach((t)=>{const div=document.createElement('div');div.className='check
 function atualizar(box){feitos+=box.checked?1:-1;let nota=35+(feitos*10);if(nota>100)nota=100;document.getElementById('nota').innerText=nota+' / 100';document.getElementById('barra').style.width=nota+'%';document.getElementById('textoNota').innerText=nota>=80?'✅ Ótimo! Você está bem protegido.':nota>=50?'🟡 Médio. Continue completando.':'⚠️ Vulnerável. Complete o checklist.';}
 function verificar(){const v=document.getElementById('link').value.toLowerCase();const res=document.getElementById('resultado');res.style.display='block';if(!v){res.innerText='Cole um link primeiro.';res.className='resultado alerta';return;}if(v.includes('bit.ly')||v.includes('tinyurl')||v.includes('gratis')||v.includes('premio')||v.includes('brinde')||v.includes('.xyz')||v.includes('verifique')||v.includes('suspenso')){res.innerHTML='🚨 <b>ALTO RISCO!</b><br>Esse link tem cara de golpe. NÃO CLIQUE e NÃO PAGUE.';res.className='resultado alerta';}else if(v.includes('gov.br')||v.includes('mercadopago')||v.includes('nubank')||v.includes('banco')){res.innerHTML='🟡 <b>ATENÇÃO:</b><br>Parece site conhecido, mas golpista copia site de banco. Entre pelo app oficial, nunca pelo link.';res.className='resultado alerta';}else{res.innerHTML='✅ <b>SEM SINAL ÓBVIO DE GOLPE</b><br>Mas continue atento: se pedirem senha, código ou Pix urgente, é golpe.';res.className='resultado ok';}}
 </script>
-</body>
+</body><div class="card" style="border:2px solid #22c55e">
+<h2>💎 PREVE-AI PRO - Escolha seu plano</h2>
+<p>Proteção completa + alertas + suporte prioritário</p>
+<br>
+<div style="display:flex;gap:10px">
+<button onclick="mostrarPlano('mensal')" id="btnMensal" style="background:#22c55e">MENSAL</button>
+<button onclick="mostrarPlano('anual')" id="btnAnual" style="background:#334155;color:white">ANUAL - 17% OFF</button>
+</div>
+<br>
+<div id="planoMensal">
+<h2 style="font-size:28px">R$ 9,90 <span style="font-size:14px;color:#cbd5e1">/mês</span></h2>
+<p>✅ Verificador ilimitado<br>✅ Nota de Segurança<br>✅ Alertas de vazamento<br>✅ Cancele quando quiser</p><br>
+<button onclick="alert('Link de pagamento mensal: aqui você vai colar seu link do Mercado Pago / Stripe')">ASSINAR MENSAL</button>
+</div>
+<div id="planoAnual" style="display:none">
+<h2 style="font-size:28px">R$ 99,00 <span style="font-size:14px;color:#cbd5e1">/ano</span></h2>
+<p>🔥 2 MESES GRÁTIS - só R$ 8,25/mês<br>✅ Tudo do Mensal<br>✅ Relatório mensal de segurança<br>✅ Suporte prioritário no WhatsApp</p><br>
+<button onclick="alert('Link de pagamento anual: aqui você vai colar seu link do Mercado Pago / Stripe')">ASSINAR ANUAL - ECONOMIZAR R$ 19,80</button>
+</div>
+<p style="margin-top:10px;font-size:12px">🌍 Preço internacional: $1,99/mês ou $19,90/ano</p>
+</div>
+<script>
+function mostrarPlano(tipo){
+  document.getElementById('planoMensal').style.display = tipo==='mensal' ? 'block' : 'none';
+  document.getElementById('planoAnual').style.display = tipo==='anual' ? 'block' : 'none';
+  document.getElementById('btnMensal').style.background = tipo==='mensal' ? '#22c55e' : '#334155';
+  document.getElementById('btnAnual').style.background = tipo==='anual' ? '#22c55e' : '#334155';
+}
+</script>
 </html>
