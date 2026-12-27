@@ -34,15 +34,15 @@ button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px
 <p>Proteção completa: Banco, Pix, WhatsApp, Instagram, Facebook</p>
 <div class="plano">
 <h3>Mensal - R$ 9,90</h3>
-<div class="pixcode">00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c852040000530398654049.905802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr13723514798505286304ED14<br><br><button onclick="copiar('pix1')">COPIAR CÓDIGO PIX R$ 9,90</button><br>1. Copie o código<br>2. Abra seu banco, Pix Copia e Cola<br>3. Cole e pague</div>
+<div class="pixcode">00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c852040000530398654049.905802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr13723514798505286304ED14<br><br><button onclick="copiar('00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c852040000530398654049.905802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr13723514798505286304ED14')">COPIAR CÓDIGO PIX R$ 9,90</button><br>1. Copie o código<br>2. Abra seu banco, Pix Copia e Cola<br>3. Cole e pague</div>
 </div>
 <div class="plano">
 <h3>Anual - R$ 99,00</h3>
-<div class="pixcode">00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c8520400005303986540599.005802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr137235147992601863046D2D<br><br><button onclick="copiar('pix2')">COPIAR CÓDIGO PIX R$ 99,00</button><br>1. Copie o código<br>2. Abra seu banco, Pix Copia e Cola<br>3. Cole e pague</div>
+<div class="pixcode">00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c8520400005303986540599.005802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr137235147992601863046D2D<br><br><button onclick="copiar('00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c8520400005303986540599.005802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr137235147992601863046D2D')">COPIAR CÓDIGO PIX R$ 99,00</button><br>1. Copie o código<br>2. Abra seu banco, Pix Copia e Cola<br>3. Cole e pague</div>
 </div>
 </div>
 <script>
-function copiar(id){navigator.clipboard.writeText(document.getElementById(id).innerText); alert('Código copiado! Abra seu banco e cole no Pix Copia e Cola');}
+function copiar(c){navigator.clipboard.writeText(c); alert('Código copiado! Abra seu banco e cole no Pix Copia e Cola');}
 function verificar(){
 var t=document.getElementById("texto").value.toLowerCase();
 var r=document.getElementById("res");
