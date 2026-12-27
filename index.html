@@ -42,4 +42,70 @@ function analisar(texto){
   let pontos = 0;
   let motivos = [];
   const perigos = [
-    ["premio",
+    ["premio",<div class="card">
+<h3>🔍 Verificar Link / Mensagem / Pix</h3>
+<textarea id="texto" rows="4" placeholder="Cole aqui o link ou mensagem suspeita..."></textarea>
+<button onclick="verificar()">VERIFICAR AGORA</button>
+<div id="res" class="result"></div>
+</div>
+
+<div class="card">
+<h3>🚗 Verificar Carro / Venda</h3>
+<textarea id="carro" rows="3" placeholder="Cole o anúncio do carro..."></textarea>
+<button onclick="verificarCarro()">VERIFICAR CARRO</button>
+<div id="resCarro" class="result"></div>
+</div>
+
+<script>
+function analisar(texto){
+  texto = texto.toLowerCase();
+  let pontos = 0;
+  let motivos = [];
+  const perigos = [
+    ["premio","Fala de prêmio"],
+    ["prêmio","Fala de prêmio"],
+    ["ganhou","Diz que você ganhou"],
+    ["resgatar","Pede para resgatar"],
+    ["clique aqui","Manda clicar em link"],
+    ["clique","Manda clicar"],
+    ["urgente","Cria urgência"],
+    ["expira","Diz que vai expirar"],
+    ["sinal","Pede sinal"],
+    ["pix","Envolve Pix"],
+    ["bloqueado","Diz que conta foi bloqueada"],
+    ["senha","Pede senha"],
+    ["codigo","Pede código"],
+    ["código","Pede código"]
+  ];
+  perigos.forEach(function(p){
+    if(texto.includes(p[0])){ pontos += 25; motivos.push("• " + p[1]); }
+  });
+  return {pontos, motivos};
+}
+function mostrar(id, r){
+  let el = document.getElementById(id);
+  el.style.display = "block";
+  if(r.pontos >= 50){
+    el.className = "result vermelho";
+    el.innerHTML = "🔴 PERIGO ALTO - PROVÁVEL GOLPE!<br><br>" + r.motivos.join("<br>");
+  } else if(r.pontos >= 25){
+    el.className = "result amarelo";
+    el.innerHTML = "🟡 ATENÇÃO - SUSPEITO<br><br>" + r.motivos.join("<br>");
+  } else {
+    el.className = "result verde";
+    el.innerHTML = "🟢 NENHUM SINAL DE GOLPE ENCONTRADO";
+  }
+}
+function verificar(){
+  let t = document.getElementById("texto").value;
+  if(!t){ alert("Cole um link ou mensagem primeiro!"); return; }
+  mostrar("res", analisar(t));
+}
+function verificarCarro(){
+  let t = document.getElementById("carro").value;
+  if(!t){ alert("Cole o anúncio do carro primeiro!"); return; }
+  mostrar("resCarro", analisar(t));
+}
+</script>
+</body>
+</html>
