@@ -3,76 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PREVE-AI - Carros e Redes Sociais</title><link rel="manifest" href="manifest.json">
+<title>PREVE-AI - Proteção Contra Golpes</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f172a">
 <style>
-body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
-header{padding:20px;font-size:26px;font-weight:bold}
-header span{color:#22c55e}
-.hero{padding:25px 15px}
-.hero h1{font-size:28px;line-height:1.2}
-.hero p{color:#cbd5e1}
-.box{background:white;color:black;border-radius:16px;padding:20px;margin:15px}
-input{width:90%;padding:14px;border-radius:10px;border:1px solid #ccc;font-size:16px;text-align:center;margin-top:8px}
-button{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.btn-dark{background:#0f172a;color:white}
-.btn-green{background:#22c55e;color:white}
-.btn-pink{background:#ec4899;color:white}
-.card{background:#1e293b;border-radius:16px;padding:20px;margin:15px;text-align:left}
-.price{font-size:28px;font-weight:bold;margin:10px 0}
-.btn-mensal{background:#22c55e;color:white}
-.btn-anual{background:#f59e0b;color:black}
-.small{font-size:12px;color:#94a3b8;padding:15px}
-.social{background:#1e293b;border:2px solid #22c55e;border-radius:16px;padding:20px;margin:15px;text-align:left}
-.pro{background:#22c55e;color:white;padding:10px;border-radius:10px;display:none}
+body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0;padding:20px;text-align:center}
+.card{background:#1e293b;padding:20px;border-radius:15px;max-width:500px;margin:15px auto}
+input,textarea{width:90%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-size:16px}
+button{background:#22c55e;color:white;border:none;padding:13px 25px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;width:95%}
+.result{margin-top:15px;padding:15px;border-radius:10px;font-weight:bold;font-size:17px;display:none}
+.verde{background:#14532d}
+.vermelho{background:#7f1d1d}
+.amarelo{background:#854d0e}
+.small{font-size:13px;color:#cbd5e1;font-weight:normal;margin-top:8px}
 </style>
 </head>
 <body>
-<header>PREVE<span>-AI</span> 🛡️</header>
-<div class="hero">
-<h1>Não caia em golpe.<br>Verifique antes.</h1>
-<p>Carros, perfis falsos e links de golpe. Descubra em segundos.</p>
-<div id="statusPro" class="pro">✅ VOCÊ É PRO - Acesso liberado!</div>
-</div>
+<h1>🛡️ PREVE-AI</h1>
+<p>Verifique antes de cair em golpe</p>
 
-<div class="box">
-<h2>🚗 Verificar Carro</h2>
-<input id="placa" placeholder="Digite a placa: ABC1D23">
-<button class="btn-dark" onclick="verificar('carro')">VERIFICAR CARRO</button>
-</div>
-
-<div class="social">
-<h2>🛡️ Proteção Redes Sociais</h2>
-<p>Facebook • WhatsApp • Instagram • TikTok</p>
-<p>✅ Perfil falso ou verdadeiro?<br>✅ Link é golpe?<br>✅ WhatsApp é clonado?</p>
-<input id="link" placeholder="Cole o link do perfil ou WhatsApp">
-<button class="btn-pink" onclick="verificar('social')">VERIFICAR PERFIL / LINK</button>
+<div class="card">
+<h3>🔍 Verificar Link / Mensagem / Pix</h3>
+<textarea id="texto" rows="4" placeholder="Cole aqui o link ou mensagem suspeita... Ex: Parabéns você ganhou R$ 5000 no Pix, clique aqui..."></textarea>
+<button onclick="verificar()">VERIFICAR AGORA</button>
+<div id="res" class="result"></div>
 </div>
 
 <div class="card">
-<h3>🚀 PLANO MENSAL</h3>
-<div class="price">R$ 9,90 / mês</div>
-<p>✅ Carros ilimitados<br>✅ Redes Sociais ilimitado<br>✅ Relatório completo</p>
-<button class="btn-mensal" onclick="window.open('https://nubank.com.br/cobrar/qdpav/6b309167-32e7-4569-b600-6ad96f0c3df9','_blank')">1. PAGAR R$ 9,90 NO PIX</button>
-<button style="background:white;color:black" onclick="liberar()">2. JÁ PAGUEI, LIBERAR ACESSO</button>
+<h3>🚗 Verificar Carro / Venda</h3>
+<textarea id="carro" rows="3" placeholder="Cole o anúncio do carro... Ex: Preço muito abaixo, só sinal via Pix..."></textarea>
+<button onclick="verificarCarro()">VERIFICAR CARRO</button>
+<div id="resCarro" class="result"></div>
 </div>
-
-<div class="card">
-<h3>⭐ PLANO ANUAL</h3>
-<div class="price">R$ 99,00 / ano</div>
-<p>✅ Tudo do mensal<br>✅ 12 meses pelo preço de 10</p>
-<button class="btn-anual" onclick="window.open('https://nubank.com.br/cobrar/qdpav/6b3091af-dab1-4e70-9a7b-b93bebbad056','_blank')">1. PAGAR R$ 99,00 NO PIX</button>
-<button style="background:white;color:black" onclick="liberar()">2. JÁ PAGUEI, LIBERAR ACESSO</button>
-</div>
-
-<p class="small">Pagamento via Pix - Depois de pagar clique em JÁ PAGUEI para liberar na hora.<br><br>© 2026 PREVE-AI - Piúma, ES</p>
 
 <script>
-if(localStorage.getItem('pro')=='sim'){document.getElementById('statusPro').style.display='block'}
-function liberar(){localStorage.setItem('pro','sim');document.getElementById('statusPro').style.display='block';alert('✅ PRO liberado! Agora você pode verificar à vontade!')}
-function verificar(tipo){
-if(localStorage.getItem('pro')!=='sim'){alert('🔒 Assine o PRO abaixo para liberar a verificação completa!');return}
-alert('✅ Verificação PRO: Nenhum problema encontrado! Relatório completo liberado.')}
-</script>
-</body>
-</html>
+function analisar(texto){
+  texto = texto.toLowerCase();
+  let pontos = 0;
+  let motivos = [];
+  const perigos = [
+    ["premio",
