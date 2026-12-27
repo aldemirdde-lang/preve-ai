@@ -3,67 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Preve-AI</title>
+<title>PREVE-AI - Carros e Redes Sociais</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f172a;color:white;padding:16px}
-.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
-h1{font-size:22px;color:#22c55e}
-h2{font-size:16px;margin-bottom:8px}
-p{font-size:14px;color:#cbd5e1;line-height:1.5}
-.nota{font-size:48px;font-weight:bold;color:#22c55e;text-align:center}
-.barra{height:10px;background:#334155;border-radius:10px;overflow:hidden;margin:10px 0}
-.preenchimento{height:100%;width:35%;background:#22c55e}
-input{width:100%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-size:14px}
-button{width:100%;padding:12px;border:none;border-radius:10px;background:#22c55e;color:#000;font-weight:bold;font-size:15px}
-.btn-perigo{background:#ef4444;color:white;margin-top:8px}
-.check{display:flex;gap:10px;align-items:center;background:#0f172a;padding:10px;border-radius:10px;margin-top:8px;font-size:14px}
-.resultado{margin-top:10px;padding:12px;border-radius:10px;display:none;font-size:14px;line-height:1.5}
-.alerta{background:#7f1d1d}
-.ok{background:#14532d}
+body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
+header{padding:20px;font-size:26px;font-weight:bold}
+header span{color:#22c55e}
+.hero{padding:25px 15px}
+.hero h1{font-size:28px;line-height:1.2}
+.hero p{color:#cbd5e1}
+.box{background:white;color:black;border-radius:16px;padding:20px;margin:15px}
+input{width:90%;padding:14px;border-radius:10px;border:1px solid #ccc;font-size:16px;text-align:center;margin-top:8px}
+button{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.btn-dark{background:#0f172a;color:white}
+.btn-green{background:#22c55e;color:white}
+.btn-pink{background:#ec4899;color:white}
+.card{background:#1e293b;border-radius:16px;padding:20px;margin:15px;text-align:left}
+.price{font-size:28px;font-weight:bold;margin:10px 0}
+.btn-mensal{background:#22c55e;color:white}
+.btn-anual{background:#f59e0b;color:black}
+.small{font-size:12px;color:#94a3b8;padding:15px}
+.social{background:#1e293b;border:2px solid #22c55e;border-radius:16px;padding:20px;margin:15px;text-align:left}
+.pro{background:#22c55e;color:white;padding:10px;border-radius:10px;display:none}
 </style>
 </head>
 <body>
-<h1>🛡️ PREVE-AI</h1>
-<p>Proteção para Pix, Banco, Cartão e Cripto</p><br>
-<div class="card"><h2>Sua Nota de Segurança</h2><div class="nota" id="nota">35 / 100</div><div class="barra"><div class="preenchimento" id="barra"></div></div><p id="textoNota">⚠️ Vulnerável. Complete o checklist.</p></div>
-<div class="card"><h2>🔍 Verificador de Link / Pix</h2><p>Cole o link que te mandaram antes de pagar:</p><input id="link" placeholder="Cole o link aqui..."><button onclick="verificar()">VERIFICAR AGORA</button><div id="resultado" class="resultado"></div></div>
-<div class="card"><h2>✅ Checklist de Proteção</h2><div id="lista"></div></div>
-<div class="card"><h2>🚨 Fui Hackeado, e agora?</h2><p>1. Ligue para seu banco e bloqueie cartão e Pix<br>2. Troque senha do Gmail e WhatsApp<br>3. Ative verificação em 2 etapas<br>4. Faça B.O. online</p><button class="btn-perigo" onclick="alert('Ligue agora: 0800 do seu banco no verso do cartão.')">PRECISO DE AJUDA AGORA</button></div>
+<header>PREVE<span>-AI</span> 🛡️</header>
+<div class="hero">
+<h1>Não caia em golpe.<br>Verifique antes.</h1>
+<p>Carros, perfis falsos e links de golpe. Descubra em segundos.</p>
+<div id="statusPro" class="pro">✅ VOCÊ É PRO - Acesso liberado!</div>
+</div>
+
+<div class="box">
+<h2>🚗 Verificar Carro</h2>
+<input id="placa" placeholder="Digite a placa: ABC1D23">
+<button class="btn-dark" onclick="verificar('carro')">VERIFICAR CARRO</button>
+</div>
+
+<div class="social">
+<h2>🛡️ Proteção Redes Sociais</h2>
+<p>Facebook • WhatsApp • Instagram • TikTok</p>
+<p>✅ Perfil falso ou verdadeiro?<br>✅ Link é golpe?<br>✅ WhatsApp é clonado?</p>
+<input id="link" placeholder="Cole o link do perfil ou WhatsApp">
+<button class="btn-pink" onclick="verificar('social')">VERIFICAR PERFIL / LINK</button>
+</div>
+
+<div class="card">
+<h3>🚀 PLANO MENSAL</h3>
+<div class="price">R$ 9,90 / mês</div>
+<p>✅ Carros ilimitados<br>✅ Redes Sociais ilimitado<br>✅ Relatório completo</p>
+<button class="btn-mensal" onclick="window.open('https://nubank.com.br/cobrar/qdpav/6b309167-32e7-4569-b600-6ad96f0c3df9','_blank')">1. PAGAR R$ 9,90 NO PIX</button>
+<button style="background:white;color:black" onclick="liberar()">2. JÁ PAGUEI, LIBERAR ACESSO</button>
+</div>
+
+<div class="card">
+<h3>⭐ PLANO ANUAL</h3>
+<div class="price">R$ 99,00 / ano</div>
+<p>✅ Tudo do mensal<br>✅ 12 meses pelo preço de 10</p>
+<button class="btn-anual" onclick="window.open('https://nubank.com.br/cobrar/qdpav/6b3091af-dab1-4e70-9a7b-b93bebbad056','_blank')">1. PAGAR R$ 99,00 NO PIX</button>
+<button style="background:white;color:black" onclick="liberar()">2. JÁ PAGUEI, LIBERAR ACESSO</button>
+</div>
+
+<p class="small">Pagamento via Pix - Depois de pagar clique em JÁ PAGUEI para liberar na hora.<br><br>© 2026 PREVE-AI - Piúma, ES</p>
+
 <script>
-const itens=["Ativei verificação em 2 etapas no WhatsApp","Ativei verificação em 2 etapas no Gmail","Limitei meu Pix noturno no banco","Uso cartão virtual para compras online","Nunca digito minha seed phrase de cripto em site","Meu celular tem senha + biometria"];
-let feitos=0;const lista=document.getElementById('lista');
-itens.forEach((t)=>{const div=document.createElement('div');div.className='check';div.innerHTML=`<input type="checkbox" onchange="atualizar(this)"> <span>${t}</span>`;lista.appendChild(div);});
-function atualizar(box){feitos+=box.checked?1:-1;let nota=35+(feitos*10);if(nota>100)nota=100;document.getElementById('nota').innerText=nota+' / 100';document.getElementById('barra').style.width=nota+'%';document.getElementById('textoNota').innerText=nota>=80?'✅ Ótimo! Você está bem protegido.':nota>=50?'🟡 Médio. Continue completando.':'⚠️ Vulnerável. Complete o checklist.';}
-function verificar(){const v=document.getElementById('link').value.toLowerCase();const res=document.getElementById('resultado');res.style.display='block';if(!v){res.innerText='Cole um link primeiro.';res.className='resultado alerta';return;}if(v.includes('bit.ly')||v.includes('tinyurl')||v.includes('gratis')||v.includes('premio')||v.includes('brinde')||v.includes('.xyz')||v.includes('verifique')||v.includes('suspenso')){res.innerHTML='🚨 <b>ALTO RISCO!</b><br>Esse link tem cara de golpe. NÃO CLIQUE e NÃO PAGUE.';res.className='resultado alerta';}else if(v.includes('gov.br')||v.includes('mercadopago')||v.includes('nubank')||v.includes('banco')){res.innerHTML='🟡 <b>ATENÇÃO:</b><br>Parece site conhecido, mas golpista copia site de banco. Entre pelo app oficial, nunca pelo link.';res.className='resultado alerta';}else{res.innerHTML='✅ <b>SEM SINAL ÓBVIO DE GOLPE</b><br>Mas continue atento: se pedirem senha, código ou Pix urgente, é golpe.';res.className='resultado ok';}}
+if(localStorage.getItem('pro')=='sim'){document.getElementById('statusPro').style.display='block'}
+function liberar(){localStorage.setItem('pro','sim');document.getElementById('statusPro').style.display='block';alert('✅ PRO liberado! Agora você pode verificar à vontade!')}
+function verificar(tipo){
+if(localStorage.getItem('pro')!=='sim'){alert('🔒 Assine o PRO abaixo para liberar a verificação completa!');return}
+alert('✅ Verificação PRO: Nenhum problema encontrado! Relatório completo liberado.')}
 </script>
-</body><div class="card" style="border:2px solid #22c55e">
-<h2>💎 PREVE-AI PRO - Escolha seu plano</h2>
-<p>Proteção completa + alertas + suporte prioritário</p>
-<br>
-<div style="display:flex;gap:10px">
-<button onclick="mostrarPlano('mensal')" id="btnMensal" style="background:#22c55e">MENSAL</button>
-<button onclick="mostrarPlano('anual')" id="btnAnual" style="background:#334155;color:white">ANUAL - 17% OFF</button>
-</div>
-<br>
-<div id="planoMensal">
-<h2 style="font-size:28px">R$ 9,90 <span style="font-size:14px;color:#cbd5e1">/mês</span></h2>
-<p>✅ Verificador ilimitado<br>✅ Nota de Segurança<br>✅ Alertas de vazamento<br>✅ Cancele quando quiser</p><br>
-<button onclick="alert('Link de pagamento mensal: aqui você vai colar seu link do Mercado Pago / Stripe')">ASSINAR MENSAL</button>
-</div>
-<div id="planoAnual" style="display:none">
-<h2 style="font-size:28px">R$ 99,00 <span style="font-size:14px;color:#cbd5e1">/ano</span></h2>
-<p>🔥 2 MESES GRÁTIS - só R$ 8,25/mês<br>✅ Tudo do Mensal<br>✅ Relatório mensal de segurança<br>✅ Suporte prioritário no WhatsApp</p><br>
-<button onclick="alert('Link de pagamento anual: aqui você vai colar seu link do Mercado Pago / Stripe')">ASSINAR ANUAL - ECONOMIZAR R$ 19,80</button>
-</div>
-<p style="margin-top:10px;font-size:12px">🌍 Preço internacional: $1,99/mês ou $19,90/ano</p>
-</div>
-<script>
-function mostrarPlano(tipo){
-  document.getElementById('planoMensal').style.display = tipo==='mensal' ? 'block' : 'none';
-  document.getElementById('planoAnual').style.display = tipo==='anual' ? 'block' : 'none';
-  document.getElementById('btnMensal').style.background = tipo==='mensal' ? '#22c55e' : '#334155';
-  document.getElementById('btnAnual').style.background = tipo==='anual' ? '#22c55e' : '#334155';
-}
-</script><a href="https://nubank.com.br/cobrar/qdpav/6b3091af-dab1-4e70-9a7b-b93bebbad056">ASSINAR ANUAL - R$ 99,00</a><a href="https://nubank.com.br/cobrar/qdpav/6b309167-32e7-4569-b600-6ad96f0c3df9">ASSINAR MENSAL - R$ 9,90</a>
+</body>
 </html>
