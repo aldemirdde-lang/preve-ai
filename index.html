@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PREVE-AI</title>
+<title>PREVE-AI - Blindador</title>
 <style>
 body{background:#0f172a;color:white;font-family:Arial;padding:20px;text-align:center}
-.card{background:#1e293b;padding:20px;border-radius:15px;margin-bottom:15px}
-textarea{width:100%;height:90px;border-radius:10px;padding:10px}
-button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:10px}
-#res,#resCarro{margin-top:15px;padding:15px;border-radius:10px;display:none;font-weight:bold}
+.card{background:#1e293b;padding:20px;border-radius:15px;margin-bottom:15px;text-align:left}
+button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:10px;color:white}
+.passo{background:#334155;padding:12px;border-radius:10px;margin-top:8px}
+.feito{background:#14532d !important}
 .plano{background:white;color:black;padding:15px;border-radius:15px;margin-top:10px}
 .plano-anual{background:#fef08a;color:black;padding:15px;border-radius:15px;margin-top:10px;border:4px solid #eab308}
 .valor{font-size:32px;font-weight:bold}
@@ -19,22 +19,58 @@ button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px
 </head>
 <body>
 <h2>🛡️ PREVE-AI</h2>
-<p>Proteção contra TODOS os golpes<br>Proteção Bancária + Redes Sociais</p>
+<h3>BLINDADOR DE CONTAS</h3>
+<p>Trave sua conta pro hacker NÃO entrar<br>Mesmo que ele descubra sua senha</p>
+
+<div id="progresso" style="background:#22c55e;padding:12px;border-radius:10px;font-weight:bold">Proteção: 0 de 5 blindadas</div>
+
 <div class="card">
-<h3>🔍 Verificar Golpe</h3>
-<textarea id="texto" placeholder="Cole a mensagem aqui..."></textarea>
-<button onclick="verificar()">VERIFICAR AGORA</button>
-<div id="res"></div>
+<h3>💬 1. WhatsApp</h3>
+<div class="passo">1. Abra WhatsApp > Configurações > Conta</div>
+<div class="passo">2. Toque em "Verificação em duas etapas"</div>
+<div class="passo">3. Toque em ATIVAR e crie um PIN de 6 números</div>
+<div class="passo">4. Coloque seu e-mail para recuperar</div>
+<button onclick="blindar(this,'WhatsApp')">✅ JÁ BLINDEI WHATSAPP</button>
 </div>
+
 <div class="card">
-<h3>🚗 Verificar Carro</h3>
-<textarea id="carro" placeholder="Cole o anúncio do carro..."></textarea>
-<button onclick="verificarCarro()">VERIFICAR CARRO</button>
-<div id="resCarro"></div>
+<h3>📸 2. Instagram</h3>
+<div class="passo">1. Abra Instagram > Perfil > 3 risquinhos > Central de Contas</div>
+<div class="passo">2. Toque em Senha e segurança > Autenticação de dois fatores</div>
+<div class="passo">3. Ative "App de autenticação" ou "SMS"</div>
+<div class="passo">4. Salve os códigos de recuperação</div>
+<button onclick="blindar(this,'Instagram')">✅ JÁ BLINDEI INSTAGRAM</button>
 </div>
+
 <div class="card">
-<h3>⭐ Assinar PREVE-AI</h3>
-<p>Proteção completa: Banco, Pix, WhatsApp, Instagram, Facebook</p>
+<h3>📘 3. Facebook</h3>
+<div class="passo">1. Abra Facebook > Menu > Configurações > Central de Contas</div>
+<div class="passo">2. Toque em Senha e segurança > Autenticação de dois fatores</div>
+<div class="passo">3. Ative e escolha SMS ou App</div>
+<div class="passo">4. Ative "Alertas de login" - avisa se alguém entrar</div>
+<button onclick="blindar(this,'Facebook')">✅ JÁ BLINDEI FACEBOOK</button>
+</div>
+
+<div class="card">
+<h3>🏦 4. Banco / Pix</h3>
+<div class="passo">1. Abra o app do seu banco</div>
+<div class="passo">2. Vá em Segurança / Perfil</div>
+<div class="passo">3. Ative Biometria / Face ID / Digital</div>
+<div class="passo">4. Ative Notificação de toda movimentação</div>
+<div class="passo">5. NUNCA passe código que chega no SMS pra ninguém</div>
+<button onclick="blindar(this,'Banco')">✅ JÁ BLINDEI BANCO</button>
+</div>
+
+<div class="card">
+<h3>📧 5. Gmail / E-mail</h3>
+<div class="passo">1. Abra Gmail > Gerenciar sua Conta Google > Segurança</div>
+<div class="passo">2. Ative "Verificação em duas etapas"</div>
+<div class="passo">3. Isso trava TUDO: Instagram, Facebook e Banco usam esse e-mail</div>
+<button onclick="blindar(this,'Gmail')">✅ JÁ BLINDEI GMAIL</button>
+</div>
+
+<div class="card">
+<h3>⭐ Assinar PREVE-AI - Proteção Completa</h3>
 <div class="plano">
 <h3>MENSAL</h3>
 <div class="valor">R$ 9,90</div>
@@ -46,20 +82,18 @@ button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px
 <div class="pixcode">VALOR: R$ 99,00<br><br>00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c8520400005303986540599.005802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr137235147992601863046D2D<br><br><button onclick="copiar('00020126580014br.gov.bcb.pix01366751d107-a461-4c38-b6e3-2302f8ef43c8520400005303986540599.005802BR5924Aldemir Dutra Dos Santos6009Sao Paulo62240520daqr137235147992601863046D2D')">COPIAR PIX R$ 99,00</button></div>
 </div>
 </div>
+
 <script>
+let total=0;
+function blindar(btn,nome){
+btn.parentElement.classList.add('feito');
+btn.innerHTML='🔒 BLINDADO! '+nome+' PROTEGIDO';
+btn.disabled=true;
+total++;
+document.getElementById('progresso').innerHTML='Proteção: '+total+' de 5 blindadas';
+if(total==5){alert('PARABÉNS! Suas 5 contas estão BLINDADAS! Hacker não entra mais!');}
+}
 function copiar(c){navigator.clipboard.writeText(c); alert('Código copiado! Abra seu banco e cole no Pix Copia e Cola');}
-function verificar(){
-var t=document.getElementById("texto").value.toLowerCase();
-var r=document.getElementById("res");
-r.style.display="block";
-if(t.indexOf("premio")>-1||t.indexOf("ganhou")>-1||t.indexOf("clique")>-1||t.indexOf("urgente")>-1||t.indexOf("banco")>-1||t.indexOf("pix")>-1){r.style.background="red";r.innerHTML="🔴 PERIGO ALTO - PROVÁVEL GOLPE!";}else{r.style.background="green";r.innerHTML="🟢 NENHUM SINAL DE GOLPE";}
-}
-function verificarCarro(){
-var t=document.getElementById("carro").value.toLowerCase();
-var r=document.getElementById("resCarro");
-r.style.display="block";
-if(t.indexOf("sinal")>-1||t.indexOf("pix")>-1||t.indexOf("urgente")>-1){r.style.background="red";r.innerHTML="🔴 CUIDADO - ANÚNCIO SUSPEITO!";}else{r.style.background="green";r.innerHTML="🟢 NENHUM SINAL DE GOLPE";}
-}
 </script>
 </body>
 </html>
