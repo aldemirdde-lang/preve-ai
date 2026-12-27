@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREVE-AI</title>
+<style>
+body{background:#0f172a;color:white;font-family:Arial;padding:20px;text-align:center}
+.card{background:#1e293b;padding:20px;border-radius:15px;margin-bottom:15px}
+textarea{width:100%;height:90px;border-radius:10px;padding:10px}
+button{width:100%;padding:15px;background:#22c55e;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:10px}
+#res,#resCarro{margin-top:15px;padding:15px;border-radius:10px;display:none;font-weight:bold}
+.plano{background:white;color:black;padding:15px;border-radius:15px;margin-top:10px}
+</style>
+</head>
+<body>
+<h2>🛡️ PREVE-AI</h2>
+<p>Proteção contra TODOS os golpes<br>Proteção Bancária + Redes Sociais</p>
+<div class="card">
+<h3>🔍 Verificar Golpe</h3>
+<textarea id="texto" placeholder="Cole a mensagem aqui..."></textarea>
+<button onclick="verificar()">VERIFICAR AGORA</button>
+<div id="res"></div>
+</div>
+<div class="card">
+<h3>🚗 Verificar Carro</h3>
+<textarea id="carro" placeholder="Cole o anúncio do carro..."></textarea>
+<button onclick="verificarCarro()">VERIFICAR CARRO</button>
+<div id="resCarro"></div>
+</div>
+<div class="card">
+<h3>⭐ Assinar PREVE-AI</h3>
+<p>Proteção completa: Banco, Pix, WhatsApp, Instagram, Facebook</p>
+<div class="plano">
+<h3>Mensal - R$ 9,90</h3>
+<button onclick="alert('Pagar R$ 9,90 via Pix')">PAGAR R$ 9,90</button>
+</div>
+<div class="plano">
+<h3>Anual - R$ 99,00</h3>
+<button onclick="alert('Pagar R$ 99,00 via Pix')">PAGAR R$ 99,00</button>
+</div>
+</div>
+<script>
+function verificar(){
+var t=document.getElementById("texto").value.toLowerCase();
+var r=document.getElementById("res");
+r.style.display="block";
+if(t.indexOf("premio")>-1||t.indexOf("ganhou")>-1||t.indexOf("clique")>-1||t.indexOf("urgente")>-1||t.indexOf("banco")>-1||t.indexOf("pix")>-1){r.style.background="red";r.innerHTML="🔴 PERIGO ALTO - PROVÁVEL GOLPE!";}else{r.style.background="green";r.innerHTML="🟢 NENHUM SINAL DE GOLPE";}
+}
+function verificarCarro(){
+var t=document.getElementById("carro").value.toLowerCase();
+var r=document.getElementById("resCarro");
+r.style.display="block";
+if(t.indexOf("sinal")>-1||t.indexOf("pix")>-1||t.indexOf("urgente")>-1){r.style.background="red";r.innerHTML="🔴 CUIDADO - ANÚNCIO SUSPEITO!";}else{r.style.background="green";r.innerHTML="🟢 NENHUM SINAL DE GOLPE";}
+}
+</script>
+</body>
+</html>
