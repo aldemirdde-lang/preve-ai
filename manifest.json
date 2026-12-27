@@ -1,0 +1,16 @@
+{
+  "name": "PREVE-AI - Proteção Contra Golpes",
+  "short_name": "PREVE-AI",
+  "description": "Verifique carros, Pix, banco, cripto e redes sociais antes de cair em golpe.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
